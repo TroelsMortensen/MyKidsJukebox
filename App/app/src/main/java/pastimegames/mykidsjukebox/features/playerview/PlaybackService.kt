@@ -66,7 +66,10 @@ class PlaybackService : MediaSessionService() {
                             progressRepository.clearProgress(finishedUri.toString())
                         }
                     }
-                    resumeIncomingItem(mediaItem)
+                    trackIncomingItem(mediaItem)
+                    serviceScope.launch(Dispatchers.IO) {
+                        progressRepository.pruneKeepNewest(PlaybackProgressRepository.MAX_TRACKED_BOOKS)
+                    }
                 }
 
                 Player.MEDIA_ITEM_TRANSITION_REASON_SEEK -> {
@@ -237,14 +240,16 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
-    private fun resumeIncomingItem(mediaItem: MediaItem?) {
+    private fun trackIncomingItem(mediaItem: MediaItem?): Uri? {
         val newUri = resolveAudioUri(mediaItem)
         lastTrackedAudioUri = newUri
         lastKnownPositionMs = 0L
         lastKnownDurationMs = 0L
-        if (newUri == null) {
-            return
-        }
+        return newUri
+    }
+
+    private fun resumeIncomingItem(mediaItem: MediaItem?) {
+        val newUri = trackIncomingItem(mediaItem) ?: return
         val expectedMediaId = mediaItem?.mediaId
         serviceScope.launch {
             val resumePositionMs = withContext(Dispatchers.IO) {

@@ -36,7 +36,7 @@ Queue loop around.
 
 ### Implemented
 - **Sub-task 4.1 (done):** Save playback position in Room (`PlaybackProgressRepository`), keyed by audio URI. `PlaybackService` upserts about every 10s while playing, and on pause / destroy. Keeps the last **20** books; prunes on book start (not app start). Near-start / near-end positions are cleared.
-- **Sub-task 4.2 (done):** Auto-resume: when a file is opened (queue apply or track change), start from the saved position.
+- **Sub-task 4.2 (done):** Auto-resume: when a book is explicitly selected (queue apply or seek to another track), start from the saved position. When the queue auto-advances, the next book starts from the beginning.
 - Player **restart** control: seek to 0 and pause (clears meaningful saved progress via pause-save rules). Closing the player pauses without seeking to 0 so progress is preserved.
 
 ### Still open

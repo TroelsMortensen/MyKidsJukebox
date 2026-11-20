@@ -21,7 +21,7 @@ Toddlers and young children who benefit from **big touch targets**, **minimal te
 - **Nested folders** — Organize series or authors as subfolders; open a folder by tapping its card.
 - **Optional artwork** — Folder `cover.jpg` and per-track JPGs next to each MP3.
 - **Playback** — Media3-based playback with a foreground service so audio can continue with the screen off (subject to device and battery settings).
-- **Resume progress** — The app remembers how far each story was played (Room DB, last **20** books). Progress is saved about every **10 seconds** from the playback service (including with the screen off) and when you pause or leave the player. Reopening a story continues from the saved position.
+- **Resume progress** — The app remembers how far each story was played (Room DB, last **20** books). Progress is saved about every **10 seconds** from the playback service (including with the screen off) and when you pause or leave the player. Opening a story or picking one from **Up next** continues from the saved position. When the queue advances on its own, the next story starts from the beginning.
 - **Restart** — On the player screen, a circular restart button seeks the current story to the beginning and pauses.
 - **Skip ±10s** — Compact buttons on either side of the progress bar rewind or jump forward **10 seconds** (the bar itself stays non-interactive).
 - **Queue** — Stories in the current folder play in **A–Z order** (by filename, case-insensitive); the player shows **Up next** so you can jump ahead.
@@ -172,7 +172,7 @@ Audiobooks/                    ← select this folder in the app
 3. Tap a **folder** card to **go inside** that folder.
 4. When a **back** control appears (large control at the top), tap it to **go up** one level.
 5. For a **story** (MP3), tap the **Play** button on the card to open the **player**. Tapping the folder-style navigation is for folders; playback starts from the Play control on audio cards.
-6. In the **player**, use **play / pause**, use the **±10s skip** buttons beside the progress bar, use **restart** to go back to the beginning of the current story, pick another upcoming story from **Up next** if shown, and use the **large close** control to return to the library. Opening a story again continues where they left off when progress was saved.
+6. In the **player**, use **play / pause**, use the **±10s skip** buttons beside the progress bar, use **restart** to go back to the beginning of the current story, pick another upcoming story from **Up next** if shown, and use the **large close** control to return to the library. Opening a story again (or tapping one in **Up next**) continues where they left off when progress was saved. If the queue moves on by itself, the next story starts from the beginning.
 
 ---
 
