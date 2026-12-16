@@ -1,0 +1,2 @@
+- Leave a 3 second gap between audio books when autoplaying next in queue.
+- Add more root folders, default also try to read from a external-card/jukebox
